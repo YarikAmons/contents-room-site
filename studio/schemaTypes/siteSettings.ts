@@ -48,6 +48,15 @@ export const siteSettings = defineType({
       name: 'telegramChatIds', title: 'Telegram ID для заявок', type: 'string', group: 'contact',
       description: 'Куди надсилати нові заявки. Щоб дізнатися свій ID, напишіть боту @userinfobot у Telegram. Кілька ID — через кому. Також напишіть /start своєму боту.',
     }),
+    defineField({
+      name: 'legalName', title: 'Власник сайту (для політики конфіденційності)', type: 'string', group: 'contact',
+      description: 'ПІБ або «ФОП Прізвище Ім’я По батькові». Показується на сторінці «Політика конфіденційності».',
+    }),
+    defineField({
+      name: 'privacyEmail', title: 'Email для питань щодо даних', type: 'string', group: 'contact',
+      description: 'Куди клієнт може написати, щоб дізнатися про свої дані або попросити їх видалити.',
+      validation: (r) => r.regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, { name: 'email' }).error('Схоже, це не email'),
+    }),
     defineField({ name: 'contactKicker', title: 'Рядок над закликом', type: 'string', group: 'contact', initialValue: "Є продукт, який треба показати?" }),
     defineField({ name: 'contactTitle', title: 'Заклик', type: 'string', group: 'contact', initialValue: "Напишіть мені" }),
     defineField({ name: 'contactUrl', title: 'Куди веде заклик', type: 'url', group: 'contact', validation: (r) => r.uri({ scheme: ['https', 'mailto', 'tel'] }), initialValue: "https://instagram.com/contents_room.ai" }),

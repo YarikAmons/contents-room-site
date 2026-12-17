@@ -76,7 +76,9 @@
     ],
     "servicesNote_en": "Pricing depends on the number of scenes and the product’s complexity. I’ll give you an exact quote after a short brief.",
     "contactKicker_en": "Got a product to show off?",
-    "contactTitle_en": "Get in touch"
+    "contactTitle_en": "Get in touch",
+    "legalName": "",
+    "privacyEmail": ""
   },
   "categories": [
     "Упаковка",

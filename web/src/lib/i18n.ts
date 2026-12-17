@@ -1,6 +1,7 @@
 export type Lang = 'uk' | 'en';
 export const LANGS: Lang[] = ['uk', 'en'];
 export const homePath = (lang: Lang) => (lang === 'en' ? '/en/' : '/');
+export const privacyPath = (lang: Lang) => (lang === 'en' ? '/en/privacy/' : '/privacy/');
 
 // Категорії зберігаються українською, назви для англійської версії — тут
 const categories: Record<string, string> = { 'Упаковка': 'Packaging', 'Предметка': 'Product shots', 'Відео': 'Video' };
@@ -10,7 +11,7 @@ export const ui = {
   uk: {
     theme: 'Світла / темна тема', menu: 'Основне меню', works: 'Проєкти', services: 'Послуги', about: 'Про мене', contact: 'Контакти',
     seeWorks: 'Дивитись проєкти →', order: 'Замовити', showreel: 'Шоурил', filter: 'Фільтр за типом', all: 'Усі',
-    orderPkg: (n: string) => `Замовити «${n}»`, top: 'Нагору ↑', photo: 'Фото',
+    orderPkg: (n: string) => `Замовити «${n}»`, top: 'Нагору ↑', privacy: 'Політика конфіденційності', consent: 'Надсилаючи заявку, ви погоджуєтеся з', consentLink: 'політикою конфіденційності', photo: 'Фото',
     carousel: 'карусель', slide: 'слайд', of: 'з', prev: 'Попередній слайд', next: 'Наступний слайд', watch: 'Дивитись відео ↗',
     f: {
       title: 'Замовити', close: 'Закрити', pkg: 'Пакет', other: 'Інше / ще не знаю', name: 'Ваше ім’я',
@@ -24,7 +25,7 @@ export const ui = {
   en: {
     theme: 'Light / dark theme', menu: 'Main menu', works: 'Projects', services: 'Services', about: 'About', contact: 'Contact',
     seeWorks: 'See projects →', order: 'Order', showreel: 'Showreel', filter: 'Filter by type', all: 'All',
-    orderPkg: (n: string) => `Order “${n}”`, top: 'Back to top ↑', photo: 'Photo',
+    orderPkg: (n: string) => `Order “${n}”`, top: 'Back to top ↑', privacy: 'Privacy policy', consent: 'By sending a request you agree to the', consentLink: 'privacy policy', photo: 'Photo',
     carousel: 'carousel', slide: 'slide', of: 'of', prev: 'Previous slide', next: 'Next slide', watch: 'Watch video ↗',
     f: {
       title: 'Order', close: 'Close', pkg: 'Package', other: 'Other / not sure yet', name: 'Your name',

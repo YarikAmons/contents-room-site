@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import { getContent } from '../lib/content';
+import { ui, homePath, privacyPath, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const { settings: s } = await getContent(lang);
+const owner: string = (s as any).legalName || '';
+const email: string = (s as any).privacyEmail || '';
+const uk = lang === 'uk';
+const updated = uk ? '17 грудня 2026' : 'December 17, 2026';
+---
+<Base lang={lang} title={`${t.privacy} · ${s.brand}`} description={t.privacy} paths={{ uk: privacyPath('uk'), en: privacyPath('en') }}>
+  <div class="wrap">
+    <header class="top">
+      <a href={homePath(lang)} class="logo display" aria-label={`${s.brand}.ai`}>{s.brand}<svg class="spark" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -12 C1.6 -2 2 -1.6 12 0 C2 1.6 1.6 2 0 12 C-1.6 2 -2 1.6 -12 0 C-2 -1.6 -1.6 -2 0 -12 Z" /></svg><span class="ai">ai</span></a>
+      <div class="lang" aria-label="Мова / Language">
+        <a href={privacyPath('uk')} hreflang="uk" lang="uk" aria-current={uk ? 'true' : undefined}>УКР</a>
+        <a href={privacyPath('en')} hreflang="en" lang="en" aria-current={!uk ? 'true' : undefined}>ENG</a>
+      </div>
+    </header>
+
+    <main class="doc">
+      <h1 class="display">{t.privacy}</h1>
+      <p class="upd">{uk ? 'Оновлено' : 'Last updated'}: {updated}</p>
+
+      {uk ? (
+        <Fragment>
+          <p>Ця політика пояснює, які дані збирає сайт {s.brand}.ai, навіщо і що з ними відбувається далі. Власник сайту, який вирішує, як використовуються ваші дані: {owner ? <b>{owner}</b> : <mark>[ПІБ або ФОП]</mark>}. З будь-яких питань щодо даних пишіть на {email ? <a href={`mailto:${email}`}>{email}</a> : <mark>[email]</mark>}.</p>
+
+          <h2>1. Які дані ми отримуємо</h2>
+          <p>Лише те, що ви самі вписуєте у форму «Замовити»: ім’я, контакт для зв’язку (телефон, email, Telegram чи Instagram), обраний пакет і опис завдання. Разом із заявкою зберігаються мова сайту й час надсилання. Не вказуйте в описі паспортні, платіжні чи інші чутливі дані: для замовлення вони не потрібні.</p>
+
+          <h2>2. Навіщо</h2>
+          <p>Щоб відповісти на вашу заявку, обговорити й виконати замовлення. Ми не робимо розсилок, не продаємо ваші дані й не передаємо їх рекламодавцям.</p>
+
+          <h2>3. Де зберігаються дані і хто їх бачить</h2>
+          <ul>
+            <li><b>Telegram.</b> Заявка надходить повідомленням у Telegram власниці сайту.</li>
+            <li><b>Sanity.</b> Копія заявки зберігається в адмінці сайту на сервісі Sanity.io. Доступ мають лише власниця й адміністратор сайту.</li>
+            <li><b>Cloudflare.</b> Сайт працює на Cloudflare. Cloudflare обробляє технічні дані запиту, як-от IP-адресу й тип браузера, щоб показувати сторінки й захищати сайт від атак.</li>
+            <li><b>Google Fonts.</b> Шрифти сайту завантажуються із серверів Google, тому ваш браузер передає Google свою IP-адресу.</li>
+          </ul>
+          <p>Ці сервіси можуть зберігати дані за межами України, зокрема в ЄС і США, і обробляють їх за власними політиками конфіденційності.</p>
+
+          <h2>4. Скільки ми зберігаємо дані</h2>
+          <p>Поки триває спілкування й співпраця. Після цього заявку видаляємо, не пізніше ніж через 12 місяців від останнього контакту. Ви можете попросити видалити її раніше.</p>
+
+          <h2>5. Cookie та статистика</h2>
+          <p>Сайт не використовує рекламних cookie й аналітики, що стежить за відвідувачами. У вашому браузері зберігається лише вибір теми (світла чи темна), і ця інформація не покидає ваш пристрій.</p>
+
+          <h2>6. Ваші права</h2>
+          <p>За Законом України «Про захист персональних даних», а для відвідувачів з ЄС і за GDPR, ви можете дізнатися, які ваші дані ми маємо, виправити їх, вимагати видалення або відкликати згоду на обробку. Напишіть на {email ? <a href={`mailto:${email}`}>{email}</a> : <mark>[email]</mark>}, і ми відповімо протягом 30 днів. Якщо вважаєте, що ваші права порушено, можете звернутися до Уповноваженого Верховної Ради України з прав людини.</p>
+
+          <h2>7. Зміни</h2>
+          <p>Актуальна версія політики завжди на цій сторінці. Дата останнього оновлення вказана вгорі.</p>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <p>This policy explains what data the {s.brand}.ai website collects, why, and what happens to it. The site owner, who decides how your data is used, is {owner ? <b>{owner}</b> : <mark>[full name or business name]</mark>}. For any question about your data, write to {email ? <a href={`mailto:${email}`}>{email}</a> : <mark>[email]</mark>}.</p>
+
+          <h2>1. What we collect</h2>
+          <p>Only what you type into the “Order” form: your name, a way to reach you (phone, email, Telegram or Instagram), the package you chose and a description of the task. The site language and the time of sending are saved with the request. Please don’t include passport, payment or other sensitive details: they aren’t needed for an order.</p>
+
+          <h2>2. Why</h2>
+          <p>To reply to your request, discuss the work and deliver it. We don’t send newsletters, sell your data or share it with advertisers.</p>
+
+          <h2>3. Where the data is stored and who sees it</h2>
+          <ul>
+            <li><b>Telegram.</b> Each request arrives as a Telegram message to the site owner.</li>
+            <li><b>Sanity.</b> A copy is kept in the site’s admin panel on Sanity.io. Only the owner and the site administrator can access it.</li>
+            <li><b>Cloudflare.</b> The site runs on Cloudflare, which processes technical request data such as your IP address and browser type to serve pages and protect the site from attacks.</li>
+            <li><b>Google Fonts.</b> The site’s fonts load from Google’s servers, so your browser shares its IP address with Google.</li>
+          </ul>
+          <p>These services may store data outside Ukraine, including in the EU and the US, and process it under their own privacy policies.</p>
+
+          <h2>4. How long we keep it</h2>
+          <p>For as long as we are in touch and working together. After that the request is deleted, no later than 12 months after our last contact. You can ask us to delete it sooner.</p>
+
+          <h2>5. Cookies and analytics</h2>
+          <p>The site uses no advertising cookies and no analytics that track visitors. Your browser only remembers your theme choice (light or dark), and that never leaves your device.</p>
+
+          <h2>6. Your rights</h2>
+          <p>Under the Law of Ukraine “On Personal Data Protection”, and the GDPR for visitors from the EU, you can ask what data we hold about you, correct it, have it deleted or withdraw your consent. Write to {email ? <a href={`mailto:${email}`}>{email}</a> : <mark>[email]</mark>} and we will reply within 30 days. You may also complain to the Ukrainian Parliament Commissioner for Human Rights or, in the EU, to your local data protection authority.</p>
+
+          <h2>7. Changes</h2>
+          <p>The current version of this policy is always on this page. The date of the last update is shown at the top.</p>
+        </Fragment>
+      )}
+      <p class="back"><a class="pill ghost" href={homePath(lang)}>{t.nf.home}</a></p>
+    </main>
+
+    <footer class="foot"><span>© {new Date().getFullYear()} {s.brand}</span></footer>
+  </div>
+</Base>
+
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; }
+  .logo { font-weight: 800; font-size: 19px; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+  .spark { width: .78em; height: .78em; margin: 0 .2em 0 .24em; fill: var(--accent); flex: none; }
+  .ai { font-weight: 600; color: var(--muted); }
+  .lang { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--chip); border-radius: 999px; }
+  .lang a { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--muted); min-height: 32px; display: flex; align-items: center; }
+  .lang a[aria-current] { background: var(--fg); color: var(--bg); }
+  .doc { max-width: 760px; padding: 48px 0 24px; font-size: 17px; line-height: 1.65; color: var(--soft); }
+  .doc h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.05; color: var(--fg); }
+  .doc h2 { margin: 40px 0 8px; font-size: 21px; color: var(--fg); }
+  .doc b { color: var(--fg); }
+  .doc ul { padding-left: 20px; } .doc li { margin: 8px 0; }
+  .upd { color: var(--faint); font-size: 15px; }
+  mark { background: var(--accent); color: var(--bg); padding: 0 4px; border-radius: 4px; }
+  .back { margin-top: 48px; }
+  .foot { padding: 28px 0 40px; margin-top: 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+</style>

@@ -1,7 +1,7 @@
 ---
 import { homePath, type Lang } from '../lib/i18n';
-interface Props { title: string; description: string; image?: string; lang?: Lang }
-const { title, description, image, lang = 'uk' } = Astro.props;
+interface Props { title: string; description: string; image?: string; lang?: Lang; paths?: Record<Lang, string> }
+const { title, description, image, lang = 'uk', paths = { uk: homePath('uk'), en: homePath('en') } } = Astro.props;
 const og = image ? new URL(image, Astro.site).href : undefined;
 ---
 <!doctype html>
@@ -24,8 +24,8 @@ const og = image ? new URL(image, Astro.site).href : undefined;
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'uk_UA'} />
-  <link rel="alternate" hreflang="uk" href={new URL(homePath('uk'), Astro.site).href} />
-  <link rel="alternate" hreflang="en" href={new URL(homePath('en'), Astro.site).href} />
+  <link rel="alternate" hreflang="uk" href={new URL(paths.uk, Astro.site).href} />
+  <link rel="alternate" hreflang="en" href={new URL(paths.en, Astro.site).href} />
   {og && <meta property="og:image" content={og} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />

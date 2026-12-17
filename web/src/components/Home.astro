@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Carousel from './Carousel.astro';
 import OrderForm from './OrderForm.astro';
 import { getContent } from '../lib/content';
-import { ui, categoryLabel, homePath, type Lang } from '../lib/i18n';
+import { ui, categoryLabel, homePath, privacyPath, type Lang } from '../lib/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
@@ -109,7 +109,7 @@ const year = new Date().getFullYear();
 
     <OrderForm lang={lang} packages={packages.map((k) => k.name)} fallbackUrl={s.contactUrl} />
 
-    <footer class="foot"><span>© {year} {s.brand}</span><a href="#top">{t.top}</a></footer>
+    <footer class="foot"><span>© {year} {s.brand}</span><span class="foot-links"><a href={privacyPath(lang)}>{t.privacy}</a><a href="#top">{t.top}</a></span></footer>
   </div>
 </Base>
 
@@ -180,6 +180,7 @@ const year = new Date().getFullYear();
   .links { gap: 28px; font-size: 16px; }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 0 40px; margin-top: 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
   .foot a { color: var(--faint); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 </style>
 
 <script>
