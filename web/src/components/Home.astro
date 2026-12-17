@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 <Base lang={lang} title={`${s.brand} — ${s.kicker}`} description={s.heroText} image={projects[0]?.slides[0]?.src}>
   <div class="wrap">
     <header class="top">
-      <a href="#top" class="logo display">{s.brand}<span class="dot">.</span>ai</a>
+      <a href="#top" class="logo display" aria-label={`${s.brand}.ai`}>{s.brand}<svg class="spark" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -12 C1.6 -2 2 -1.6 12 0 C2 1.6 1.6 2 0 12 C-1.6 2 -2 1.6 -12 0 C-2 -1.6 -1.6 -2 0 -12 Z" /></svg><span class="ai">ai</span></a>
       <div class="top-right">
         <nav aria-label={t.menu}>
           <a href="#works">{t.works}</a><a href="#services">{t.services}</a><a href="#about">{t.about}</a><a href="#contact">{t.contact}</a>
@@ -115,7 +115,9 @@ const year = new Date().getFullYear();
 
 <style>
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; }
-  .logo { font-weight: 800; font-size: 19px; text-decoration: none; }
+  .logo { font-weight: 800; font-size: 19px; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+  .spark { width: .78em; height: .78em; margin: 0 .2em 0 .24em; fill: var(--accent); flex: none; }
+  .ai { font-weight: 600; color: var(--muted); }
   .dot { color: var(--accent); }
   .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
   nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
