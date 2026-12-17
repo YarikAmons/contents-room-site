@@ -3,6 +3,7 @@ import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemaTypes';
 import { structure } from './structure';
+import { importTool } from './importTool';
 
 const packageTemplates = [
   {
@@ -77,6 +78,7 @@ export default defineConfig({
   projectId,
   dataset,
   plugins: [structureTool({ structure }), visionTool()],
+  tools: (prev) => [...prev, importTool],
   schema: {
     types: schemaTypes,
     // Налаштування сайту існують в одному екземплярі
