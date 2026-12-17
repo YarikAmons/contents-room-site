@@ -71,6 +71,34 @@ function ImportExamples() {
     }
   }
 
+  // Замінює всі пакети послуг на ті, що зараз у прикладах сайту (з англійським перекладом)
+  async function replaceServices() {
+    if (!window.confirm('Видалити всі наявні пакети послуг і створити нові: ' + sample.packages.map((p) => p.name).join(', ') + '?')) return;
+    setBusy(true);
+    setLog([]);
+    try {
+      const ids: string[] = await client.fetch('*[_type == "servicePackage"]._id');
+      const tx = client.transaction();
+      ids.forEach((id) => tx.delete(id));
+      sample.packages.forEach((p: any, i) => {
+        const from = Object.fromEntries(['name', 'tag', 'lead', 'items', 'price', 'time'].filter((k) => p[k] !== undefined).map((k) => [k, p[k]]));
+        tx.createOrReplace({ _id: `package-${i + 1}`, _type: 'servicePackage', ...p, orderRank: (i + 1) * 10, translatedFrom: JSON.stringify(from) });
+      });
+      const st = sample.settings as any;
+      const hasSettings = await client.fetch('count(*[_id == "siteSettings"])');
+      if (hasSettings) tx.patch('siteSettings', (pt) => pt.set({ servicesNote: st.servicesNote, servicesNote_en: st.servicesNote_en }));
+      await tx.commit();
+      say(`✓ Видалено старих пакетів: ${ids.length}`);
+      say(`✓ Створено: ${sample.packages.map((p) => p.name).join(', ')}`);
+      if (hasSettings) say('✓ Оновлено підпис біля «Послуг»');
+      say('Готово! Сайт оновиться після наступної збірки (2–3 хвилини, якщо налаштовано автозбірку).');
+    } catch (e) {
+      say(`Помилка: ${(e as Error).message}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div style={{ padding: 32, maxWidth: 720, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: 'inherit' }}>
       <h1 style={{ margin: 0, fontSize: 24 }}>Перенести приклади в адмінку</h1>
@@ -80,6 +108,14 @@ function ImportExamples() {
       </p>
       <div>
         <Button icon={DownloadIcon} text={busy ? 'Переношу…' : 'Перенести приклади'} tone="primary" disabled={busy} onClick={run} />
+      </div>
+      <h2 style={{ margin: '16px 0 0', fontSize: 20 }}>Оновити послуги</h2>
+      <p style={{ margin: 0, lineHeight: 1.5, opacity: 0.75 }}>
+        Замінить усі пакети в розділі «Послуги» на нові: {sample.packages.map((p) => `«${p.name}» (${p.price})`).join(', ')}.
+        Старі пакети буде видалено. Англійський текст уже готовий.
+      </p>
+      <div>
+        <Button text={busy ? 'Оновлюю…' : 'Замінити послуги'} tone="caution" disabled={busy} onClick={replaceServices} />
       </div>
       {log.length > 0 && (
         <pre style={{ margin: 0, padding: 16, borderRadius: 8, border: '1px solid rgba(128,128,128,.3)', whiteSpace: 'pre-wrap', fontSize: 13, lineHeight: 1.6 }}>

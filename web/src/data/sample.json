@@ -19,7 +19,7 @@
       "Рекламні Reels",
       "Сезонні кампанії"
     ],
-    "servicesNote": "Ціна залежить від кількості сцен і складності продукту. Точну вартість назву після короткого брифу.",
+    "servicesNote": "Ціни вказано в доларах. Вартість відео залежить від складності й тривалості, точну суму назву після короткого брифу.",
     "contactKicker": "Є продукт, який треба показати?",
     "contactTitle": "Напишіть мені",
     "contactUrl": "https://instagram.com/contents_room.ai",
@@ -74,7 +74,7 @@
       "Ad Reels",
       "Seasonal campaigns"
     ],
-    "servicesNote_en": "Pricing depends on the number of scenes and the product’s complexity. I’ll give you an exact quote after a short brief.",
+    "servicesNote_en": "Prices are in US dollars. Video cost depends on complexity and length; I’ll give you an exact quote after a short brief.",
     "contactKicker_en": "Got a product to show off?",
     "contactTitle_en": "Get in touch",
     "legalName": "Амонс Юлія Вікторівна",
@@ -221,79 +221,79 @@
   ],
   "packages": [
     {
-      "name": "Старт",
-      "tag": "для маркетплейсів",
+      "name": "Фото",
+      "tag": "для каталогу й соцмереж",
       "featured": false,
-      "lead": "Предметні AI-фото, щоб продукт виглядав дорого на сайті й у картці товару.",
+      "lead": "Предметні AI-фото вашого продукту: студійне світло, реалістична текстура й будь-яка сцена без зйомки.",
       "items": [
-        "5 візуалів продукту в різних сценах",
-        "Білий фон + лайфстайл",
-        "Формати 1:1, 4:5, 3:4",
-        "2 кола правок"
+        "Продукт у будь-якій сцені чи сезоні",
+        "Білий фон або лайфстайл",
+        "Формати 1:1, 4:5, 9:16",
+        "Висока роздільна здатність"
       ],
-      "price": "від [ціна] грн",
-      "time": "3–5 днів",
-      "name_en": "Start",
-      "tag_en": "for marketplaces",
-      "lead_en": "AI product photos that make your product look premium on your website and product page.",
+      "price": "$5",
+      "time": "за одне фото",
+      "name_en": "Photo",
+      "tag_en": "for catalogues and social media",
+      "lead_en": "AI product photos of your product: studio lighting, realistic texture and any scene, no photoshoot needed.",
       "items_en": [
-        "5 product visuals in different scenes",
-        "White background + lifestyle",
-        "1:1, 4:5 and 3:4 formats",
-        "2 rounds of revisions"
+        "Your product in any scene or season",
+        "White background or lifestyle",
+        "1:1, 4:5 and 9:16 formats",
+        "High resolution"
       ],
-      "price_en": "from [price] UAH",
-      "time_en": "3–5 days"
+      "price_en": "$5",
+      "time_en": "per photo"
     },
     {
-      "name": "Бренд",
-      "tag": "найчастіше обирають",
+      "name": "Відео",
+      "tag": "Reels і реклама",
+      "featured": false,
+      "lead": "Рекламний ролик 9:16 для Reels, TikTok і таргету. Продукт оживає без знімального майданчика.",
+      "items": [
+        "Ролик до 15 секунд",
+        "Ідея й сценарій під ваш продукт",
+        "Музика й тексти на кадрах",
+        "Ціна залежить від складності й тривалості"
+      ],
+      "price": "≈ $50",
+      "time": "за ролик до 15 с",
+      "name_en": "Video",
+      "tag_en": "Reels and ads",
+      "lead_en": "A 9:16 ad video for Reels, TikTok and paid ads. Your product comes to life without a film set.",
+      "items_en": [
+        "Video up to 15 seconds",
+        "Idea and script for your product",
+        "Music and on-screen text",
+        "Price depends on complexity and length"
+      ],
+      "price_en": "≈ $50",
+      "time_en": "per video up to 15 s"
+    },
+    {
+      "name": "Фото + відео",
+      "tag": "вигідніше",
       "featured": true,
-      "lead": "Комплект контенту на місяць для Instagram і реклами.",
+      "lead": "Комплект для запуску чи сезонної кампанії. Коли замовляєте фото разом із відео або кілька роликів, кожна позиція дешевша.",
       "items": [
-        "10 візуалів продукту",
-        "2 рекламні Reels 9:16 (15–30 с)",
-        "Тексти на кадрах і музика",
-        "Єдиний стиль під бренд"
+        "Фото по $3 замість $5",
+        "Відео до 15 с по $40 замість $50",
+        "Знижка діє й на кілька відео без фото",
+        "Єдиний стиль усіх матеріалів"
       ],
-      "price": "від [ціна] грн",
-      "time": "7–10 днів",
-      "name_en": "Brand",
-      "tag_en": "most popular",
-      "lead_en": "A month of content for Instagram and ads.",
+      "price": "$3 + $40",
+      "time": "фото + відео до 15 с",
+      "name_en": "Photo + video",
+      "tag_en": "best value",
+      "lead_en": "A set for a launch or seasonal campaign. Order photos together with video, or several videos, and every item costs less.",
       "items_en": [
-        "10 product visuals",
-        "2 ad Reels 9:16 (15–30 s)",
-        "On-screen text and music",
-        "Consistent brand style"
+        "Photos at $3 instead of $5",
+        "Videos up to 15 s at $40 instead of $50",
+        "The discount also applies to several videos",
+        "One consistent style across everything"
       ],
-      "price_en": "from [price] UAH",
-      "time_en": "7–10 days"
-    },
-    {
-      "name": "Кампанія",
-      "tag": "запуск або свято",
-      "featured": false,
-      "lead": "Серія під запуск продукту, Новий рік, Black Friday чи 14 лютого.",
-      "items": [
-        "Концепція кампанії й мудборд",
-        "15+ візуалів і 3–4 ролики",
-        "Візуал упаковки або мокапи",
-        "Адаптації під банери й сторіс"
-      ],
-      "price": "від [ціна] грн",
-      "time": "2–3 тижні",
-      "name_en": "Campaign",
-      "tag_en": "launch or holiday",
-      "lead_en": "A series for a product launch, New Year, Black Friday or Valentine’s Day.",
-      "items_en": [
-        "Campaign concept and moodboard",
-        "15+ visuals and 3–4 videos",
-        "Packaging visual or mockups",
-        "Adaptations for banners and stories"
-      ],
-      "price_en": "from [price] UAH",
-      "time_en": "2–3 weeks"
+      "price_en": "$3 + $40",
+      "time_en": "photo + video up to 15 s"
     }
   ]
 }
