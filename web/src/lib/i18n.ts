@@ -8,7 +8,7 @@ export const categoryLabel = (c: string, lang: Lang) => (lang === 'en' ? categor
 
 export const ui = {
   uk: {
-    menu: 'Основне меню', works: 'Проєкти', services: 'Послуги', about: 'Про мене', contact: 'Контакти',
+    theme: 'Світла / темна тема', menu: 'Основне меню', works: 'Проєкти', services: 'Послуги', about: 'Про мене', contact: 'Контакти',
     seeWorks: 'Дивитись проєкти →', order: 'Замовити', showreel: 'Шоурил', filter: 'Фільтр за типом', all: 'Усі',
     orderPkg: (n: string) => `Замовити «${n}»`, top: 'Нагору ↑', photo: 'Фото',
     carousel: 'карусель', slide: 'слайд', of: 'з', prev: 'Попередній слайд', next: 'Наступний слайд', watch: 'Дивитись відео ↗',
@@ -22,7 +22,7 @@ export const ui = {
     nf: { title: 'Сторінку не знайдено', text: 'Такої сторінки немає.', home: 'На головну' },
   },
   en: {
-    menu: 'Main menu', works: 'Projects', services: 'Services', about: 'About', contact: 'Contact',
+    theme: 'Light / dark theme', menu: 'Main menu', works: 'Projects', services: 'Services', about: 'About', contact: 'Contact',
     seeWorks: 'See projects →', order: 'Order', showreel: 'Showreel', filter: 'Filter by type', all: 'All',
     orderPkg: (n: string) => `Order “${n}”`, top: 'Back to top ↑', photo: 'Photo',
     carousel: 'carousel', slide: 'slide', of: 'of', prev: 'Previous slide', next: 'Next slide', watch: 'Watch video ↗',

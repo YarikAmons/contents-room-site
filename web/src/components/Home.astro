@@ -22,6 +22,10 @@ const year = new Date().getFullYear();
           <a href={homePath('uk')} hreflang="uk" lang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>УКР</a>
           <a href={homePath('en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>ENG</a>
         </div>
+        <button class="theme" type="button" data-theme-toggle aria-label={t.theme} title={t.theme}>
+          <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
       </div>
     </header>
 
@@ -118,6 +122,9 @@ const year = new Date().getFullYear();
   .lang { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--chip); border-radius: 999px; }
   .lang a { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--muted); min-height: 32px; display: flex; align-items: center; }
   .lang a[aria-current] { background: var(--fg); color: var(--bg); }
+  .theme { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--chip); background: transparent; color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .theme:hover { border-color: var(--accent); }
+  :global([data-theme='light']) .i-sun, :global([data-theme='dark']) .i-moon { display: none; }
   nav a { text-decoration: none; }
   .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: clamp(32px, 6vw, 80px) 0 40px; }
   .hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
@@ -125,7 +132,7 @@ const year = new Date().getFullYear();
   .lead { margin: 0; max-width: 540px; font-size: 19px; line-height: 1.55; color: var(--soft); }
   .row { display: flex; flex-wrap: wrap; gap: 12px; }
   .reel { flex: 1 1 280px; max-width: 340px; margin: 0 auto; }
-  .reel video, .reel img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 28px; background: #24231f; }
+  .reel video, .reel img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 28px; background: var(--surface2); }
   .section { padding: 90px 0 40px; }
   .ruled { border-top: 1px solid var(--line); margin-top: 60px; }
   .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
@@ -144,7 +151,7 @@ const year = new Date().getFullYear();
   .note { margin: 0; max-width: 460px; font-size: 16px; line-height: 1.6; color: var(--muted); }
   .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
   .pack { border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
-  .pack.featured { border-color: var(--accent); background: #1c1b18; }
+  .pack.featured { border-color: var(--accent); background: var(--surface); }
   .pack-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .pack-head h3 { font-weight: 600; font-size: 22px; }
   .pack-head span { font-size: 13px; color: var(--muted); }
@@ -169,11 +176,18 @@ const year = new Date().getFullYear();
   .contact { display: flex; flex-direction: column; gap: 28px; }
   .big { font-weight: 800; font-size: clamp(32px, 6vw, 88px); letter-spacing: -.04em; line-height: 1; text-decoration: none; overflow-wrap: anywhere; }
   .links { gap: 28px; font-size: 16px; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 0 40px; margin-top: 40px; border-top: 1px solid var(--line); font-size: 14px; color: #8c877c; }
-  .foot a { color: #8c877c; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 0 40px; margin-top: 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+  .foot a { color: var(--faint); }
 </style>
 
 <script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  toggle?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const cards = [...document.querySelectorAll<HTMLElement>('.card')];
   chips.forEach((chip) => chip.addEventListener('click', () => {

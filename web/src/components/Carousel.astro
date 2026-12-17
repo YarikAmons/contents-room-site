@@ -33,7 +33,7 @@ const yt = (url: string) => {
 
 <style>
   .carousel { position: relative; }
-  .track { border-radius: 16px; background: #24231f; }
+  .track { border-radius: 16px; background: var(--surface2); }
   .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
   .track::-webkit-scrollbar { display: none; }
   .slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; }
@@ -47,7 +47,7 @@ const yt = (url: string) => {
   .carousel:hover .nav, .nav:focus-visible { opacity: 1; }
   @media (hover: none) { .nav { display: none; } }
   .dots { display: flex; justify-content: center; gap: 6px; padding: 12px 0 0; background: var(--bg); }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: #45433d; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--chip); }
   .dot.on { background: var(--accent); }
   @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .nav { transition: none; } }
 </style>

@@ -30,7 +30,7 @@ const msgs = { need: f.need, sending: f.sending, ok: f.ok, err: f.err };
 </dialog>
 
 <style>
-  .order { width: min(520px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: #1c1b18; color: var(--fg); }
+  .order { width: min(520px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--fg); }
   .order::backdrop { background: rgba(0,0,0,.7); }
   .order-form { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
   .order-head { display: flex; justify-content: space-between; align-items: center; }
@@ -42,7 +42,7 @@ const msgs = { need: f.need, sending: f.sending, ok: f.ok, err: f.err };
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .status { margin: 0; min-height: 1.4em; font-size: 15px; color: var(--soft); }
-  .status.err { color: #ff8a65; } .status.ok { color: #9be38b; }
+  .status.err { color: var(--err); } .status.ok { color: var(--ok); }
   .submit { border: 0; cursor: pointer; justify-content: center; font: 700 16px Manrope, sans-serif; }
   .submit[disabled] { opacity: .6; cursor: wait; }
   .alt { margin: 0; font-size: 14px; color: var(--muted); }
