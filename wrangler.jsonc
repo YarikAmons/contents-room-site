@@ -1,9 +1,0 @@
-{
-  // Cloudflare Workers: віддає зібраний сайт і адмінку як статичні файли
-  "name": "contents-room-site",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./web/dist",
-    "not_found_handling": "404-page"
-  }
-}

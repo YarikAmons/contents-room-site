@@ -16,11 +16,10 @@
 
 2. **Cloudflare Pages** — сайт.
    - Зареєструйтесь на https://dash.cloudflare.com.
-   - **Workers & Pages → Create → Pages → Import an existing Git repository** → підключіть GitHub → оберіть `contents-room-site`.
+   - **Workers & Pages → Create application** → унизу сторінки посилання **Get started / Continue to Pages** (не створюйте Worker!) → **Import an existing Git repository** → GitHub → `contents-room-site`.
    - Налаштування збірки: Framework preset — **None**, Build command — `npm run build`, Build output directory — `web/dist`, Root directory — порожньо.
    - **Environment variables** → додайте `SANITY_PROJECT_ID` = ваш Project ID.
    - **Save and Deploy**. За 2–3 хвилини сайт буде на адресі `назва.pages.dev`.
-   - Якщо Cloudflare створив **Worker** (з Deploy command `npx wrangler deploy`), теж підходить: у репозиторії є `wrangler.jsonc`. Змінну `SANITY_PROJECT_ID` тоді додайте в **Settings → Build → Variables and secrets**, а адреса буде `назва.<акаунт>.workers.dev`.
 
 3. **Дозволити адмінці вхід**
    - sanity.io/manage → ваш проєкт → **API → CORS origins → Add CORS origin**.
