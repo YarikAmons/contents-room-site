@@ -60,7 +60,9 @@ export const RetranslateAction: DocumentActionComponent = (props) => {
       setState('busy');
       try {
         const { translated } = await translate(props.id, true);
-        setMessage(`Оновлено полів: ${translated}. Перевірте вкладку/блок English і натисніть Publish.`);
+        setMessage(props.draft
+          ? `Перекладено полів: ${translated}. Перевірте блок English і натисніть Publish.`
+          : `Перекладено полів: ${translated}. Сайт оновиться сам за 1–2 хвилини.`);
         setState('done');
       } catch (e) {
         setMessage((e as Error).message);
