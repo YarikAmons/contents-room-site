@@ -1,1 +1,6 @@
-/admin/*  /admin/index.html  200
+# Адмінка (Sanity Studio) — односторінковий застосунок: усі її внутрішні адреси віддають /admin/
+/admin/structure    /admin/  200
+/admin/structure/*  /admin/  200
+/admin/vision       /admin/  200
+/admin/vision/*     /admin/  200
+/admin/intent/*     /admin/  200
