@@ -1,0 +1,49 @@
+import { createClient } from '@sanity/client';
+import { createImageUrlBuilder } from '@sanity/image-url';
+import sample from '../data/sample.json';
+
+export type Slide = { type: 'image' | 'video' | 'embed'; src: string; poster?: string; alt: string };
+export type Project = {
+  title: string; year: string; category: string; description: string;
+  slides: Slide[]; links: { label: string; url: string }[];
+};
+export type Content = typeof sample & { projects: Project[] };
+
+const projectId = import.meta.env.SANITY_PROJECT_ID;
+const dataset = import.meta.env.SANITY_DATASET || 'production';
+
+const query = `{
+  "settings": *[_type == "siteSettings"][0]{
+    ..., "photo": photoImage.asset->url, "showreel": showreel{ "type": select(defined(video) => "video", "image"),
+      "src": coalesce(video.asset->url, image.asset->url), "poster": poster.asset->url }
+  },
+  "projects": *[_type == "project" && !(_id in path("drafts.**")) && show != false] | order(orderRank asc, year desc){
+    title, year, category, description,
+    "slides": slides[]{
+      "type": select(_type == "videoFile" => "video", _type == "videoLink" => "embed", "image"),
+      "src": select(_type == "videoFile" => file.asset->url, _type == "videoLink" => url, null),
+      "poster": poster.asset->url, image, alt
+    },
+    "links": coalesce(links, [])
+  },
+  "packages": *[_type == "servicePackage"] | order(orderRank asc){ name, tag, featured, lead, items, price, time }
+}`;
+
+export async function getContent(): Promise<Content> {
+  if (!projectId) return sample as Content; // без Sanity сайт показує приклад із sample.json
+  const client = createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false });
+  const builder = createImageUrlBuilder({ projectId, dataset });
+  const data = await client.fetch(query);
+  const settings = { ...sample.settings, ...(data.settings || {}) };
+  const projects: Project[] = (data.projects || []).map((p: any) => ({
+    ...p,
+    slides: (p.slides || []).map((s: any) => ({
+      type: s.type,
+      src: s.type === 'image' ? builder.image(s.image).width(1080).height(1350).fit('crop').auto('format').url() : s.src,
+      poster: s.poster ? `${s.poster}?w=1080&h=1350&fit=crop&auto=format` : undefined,
+      alt: s.alt || p.title,
+    })),
+  }));
+  const categories = [...new Set(projects.map((p) => p.category).filter(Boolean))];
+  return { ...sample, settings, projects, categories, packages: data.packages?.length ? data.packages : sample.packages } as Content;
+}

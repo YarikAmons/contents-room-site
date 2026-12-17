@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import Carousel from '../components/Carousel.astro';
+import { getContent } from '../lib/content';
+const { settings: s, projects, categories, packages } = await getContent();
+const year = new Date().getFullYear();
+---
+<Base title={`${s.brand} — ${s.kicker}`} description={s.heroText} image={projects[0]?.slides[0]?.src}>
+  <div class="wrap">
+    <header class="top">
+      <a href="#top" class="logo display">{s.brand}<span class="dot">.</span>ai</a>
+      <nav aria-label="Основне меню">
+        <a href="#works">Проєкти</a><a href="#services">Послуги</a><a href="#about">Про мене</a><a href="#contact">Контакти</a>
+      </nav>
+    </header>
+
+    <section id="top" class="hero">
+      <div class="hero-text">
+        <p class="kicker">{s.kicker}</p>
+        <h1 class="display">{s.heroTitle}</h1>
+        <p class="lead">{s.heroText}</p>
+        <div class="row">
+          <a class="pill primary" href="#works">Дивитись проєкти →</a>
+          <a class="pill ghost" href={s.contactUrl}>@contents_room.ai</a>
+        </div>
+      </div>
+      {s.showreel?.src && (
+        <div class="reel">
+          {s.showreel.type === 'video'
+            ? <video src={s.showreel.src} poster={s.showreel.poster} controls playsinline preload="none" aria-label="Шоурил"></video>
+            : <img src={s.showreel.src} alt="Шоурил" />}
+        </div>
+      )}
+    </section>
+
+    <section id="works" class="section">
+      <div class="section-head">
+        <h2 class="display h2">Проєкти</h2>
+        <div class="chips" role="group" aria-label="Фільтр за типом">
+          <button class="chip on" data-filter="*" aria-pressed="true">Усі</button>
+          {categories.map((c) => <button class="chip" data-filter={c} aria-pressed="false">{c}</button>)}
+        </div>
+      </div>
+      <div class="grid">
+        {projects.map((p) => (
+          <article class="card" data-category={p.category}>
+            <Carousel slides={p.slides} title={p.title} />
+            <div class="card-title"><h3>{p.title}</h3><span>{p.year}</span></div>
+            <p class="card-desc">{p.description}</p>
+            {p.links?.length > 0 && <p class="card-links">{p.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="services" class="section ruled">
+      <div class="section-head">
+        <h2 class="display h2">Послуги</h2>
+        <p class="note">{s.servicesNote}</p>
+      </div>
+      <div class="packs">
+        {packages.map((k) => (
+          <article class:list={['pack', { featured: k.featured }]}>
+            <div class="pack-head"><h3 class="display">{k.name}</h3><span>{k.tag}</span></div>
+            <p>{k.lead}</p>
+            <ul>{k.items.map((i) => <li>{i}</li>)}</ul>
+            <div class="pack-foot"><strong>{k.price}</strong><span>{k.time}</span></div>
+          </article>
+        ))}
+      </div>
+      <ol class="process">
+        {s.process.map((st, i) => (
+          <li><span class="display num">{String(i + 1).padStart(2, '0')}</span><strong>{st.title}</strong><span>{st.text}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="about" class="section ruled about">
+      {s.photo && <img class="photo" src={s.photo} alt={`Фото: ${s.name}`} />}
+      <div class="about-text">
+        <h2 class="display h2">{s.aboutTitle}</h2>
+        <p>{s.aboutText}</p>
+        <div class="tags">{s.skills.map((t) => <span>{t}</span>)}</div>
+      </div>
+    </section>
+
+    <section id="contact" class="section ruled contact">
+      <p class="kicker">{s.contactKicker}</p>
+      <a class="display big" href={s.contactUrl}>{s.contactTitle}<span class="dot">→</span></a>
+      <div class="row links">{s.links.map((l) => <a href={l.url}>{l.label}</a>)}</div>
+    </section>
+
+    <footer class="foot"><span>© {year} {s.brand}</span><a href="#top">Нагору ↑</a></footer>
+  </div>
+</Base>
+
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; }
+  .logo { font-weight: 800; font-size: 19px; text-decoration: none; }
+  .dot { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
+  nav a { text-decoration: none; }
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: clamp(32px, 6vw, 80px) 0 40px; }
+  .hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-weight: 800; font-size: clamp(40px, 6.2vw, 92px); line-height: .98; letter-spacing: -.04em; }
+  .lead { margin: 0; max-width: 540px; font-size: 19px; line-height: 1.55; color: var(--soft); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .reel { flex: 1 1 280px; max-width: 340px; margin: 0 auto; }
+  .reel video, .reel img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 28px; background: #24231f; }
+  .section { padding: 90px 0 40px; }
+  .ruled { border-top: 1px solid var(--line); margin-top: 60px; }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
+  .h2 { font-weight: 600; font-size: clamp(32px, 4vw, 52px); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--chip); background: transparent; color: var(--fg); font: 500 15px Manrope, sans-serif; cursor: pointer; }
+  .chip.on { background: var(--fg); color: var(--bg); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 44px 28px; }
+  .card { display: flex; flex-direction: column; gap: 14px; }
+  .card[hidden] { display: none; }
+  .card-title { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .card-title h3 { font-size: 19px; }
+  .card-title span, .card-desc { color: var(--muted); font-size: 15px; }
+  .card-desc { margin: -6px 0 0; line-height: 1.5; }
+  .card-links { margin: 0; display: flex; gap: 16px; font-size: 14px; }
+  .note { margin: 0; max-width: 460px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+  .pack { border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .pack.featured { border-color: var(--accent); background: #1c1b18; }
+  .pack-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .pack-head h3 { font-weight: 600; font-size: 22px; }
+  .pack-head span { font-size: 13px; color: var(--muted); }
+  .pack.featured .pack-head span { color: var(--accent); }
+  .pack p, .pack ul { margin: 0; font-size: 15px; line-height: 1.55; color: var(--soft); }
+  .pack ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .pack-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .pack-foot strong { font-size: 20px; } .pack-foot span { font-size: 14px; color: var(--muted); }
+  .process { list-style: none; margin: 0; padding: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+  .process li { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .process strong { color: var(--fg); font-size: 17px; }
+  .num { color: var(--accent); font-size: 15px; }
+  .about { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .photo { flex: 1 1 300px; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
+  .about-text { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .about-text p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--soft); max-width: 640px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags span { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--chip); font-size: 14px; }
+  .contact { display: flex; flex-direction: column; gap: 28px; }
+  .big { font-weight: 800; font-size: clamp(32px, 6vw, 88px); letter-spacing: -.04em; line-height: 1; text-decoration: none; overflow-wrap: anywhere; }
+  .links { gap: 28px; font-size: 16px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 0 40px; margin-top: 40px; border-top: 1px solid var(--line); font-size: 14px; color: #8c877c; }
+  .foot a { color: #8c877c; }
+</style>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach((c) => { const on = c === chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+    cards.forEach((card) => { card.hidden = f !== '*' && card.dataset.category !== f; });
+  }));
+</script>

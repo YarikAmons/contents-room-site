@@ -1,0 +1,98 @@
+{
+  "settings": {
+    "brand": "contents room",
+    "name": "Юлія",
+    "kicker": "Юлія · AI-контент для брендів",
+    "heroTitle": "Візуали й відео, які продають продукт",
+    "heroText": "Створюю предметні фото, рекламні Reels і сезонні кампанії за допомогою AI. Без студії, моделей і реквізиту, за дні замість тижнів.",
+    "showreel": { "type": "video", "src": "/media/brush.mp4", "poster": "/media/brush_17.jpg" },
+    "photo": "",
+    "aboutTitle": "Про мене",
+    "aboutText": "Я Юля, креаторка AI-контенту. Поєдную генерацію, дизайн і монтаж, щоб продукт виглядав так, ніби його знімала велика студія. Працювала з Millennium, Jay&Joy, Trendy Nails та e-commerce брендами з України й Польщі. Мені важливо не просто «згенерувати картинку», а зробити візуал, який продає: з правильним світлом, текстурою продукту й упізнаваним стилем бренду.",
+    "skills": ["AI-предметка", "Дизайн упаковки", "Рекламні Reels", "Сезонні кампанії"],
+    "servicesNote": "Ціна залежить від кількості сцен і складності продукту. Точну вартість назву після короткого брифу.",
+    "contactKicker": "Є продукт, який треба показати?",
+    "contactTitle": "Напишіть мені",
+    "contactUrl": "https://instagram.com/contents_room.ai",
+    "links": [
+      { "label": "Instagram", "url": "https://instagram.com/contents_room.ai" },
+      { "label": "Telegram", "url": "https://t.me/" },
+      { "label": "Email", "url": "mailto:hello@example.com" }
+    ],
+    "process": [
+      { "title": "Бриф", "text": "Ви надсилаєте фото продукту, задачу й приклади, які подобаються." },
+      { "title": "Концепція", "text": "Мудборд і перші ескізи сцен за 1–2 дні." },
+      { "title": "Виробництво", "text": "Генерація, ретуш, монтаж. Два кола правок включено." },
+      { "title": "Готові файли", "text": "Формати під сайт, маркетплейси, Instagram і рекламу." }
+    ]
+  },
+  "categories": ["Упаковка", "Предметка", "Відео"],
+  "projects": [
+    {
+      "title": "Millennium · Very Peri", "year": "2026", "category": "Упаковка",
+      "description": "Упаковка й AI-предметка для шоколаду Salted Caramel",
+      "slides": [
+        { "type": "image", "src": "/media/pack.jpg", "alt": "Упаковка Very Peri Salted Caramel" },
+        { "type": "image", "src": "/media/choco_macro.jpg", "alt": "Макро плитки з арахісом" },
+        { "type": "image", "src": "/media/flatlay.jpg", "alt": "Флетлей шоколаду на лавандовому фоні" },
+        { "type": "image", "src": "/media/detail.jpg", "alt": "Деталь рельєфу плитки" }
+      ],
+      "links": []
+    },
+    {
+      "title": "Електрощітка · реклама", "year": "2026", "category": "Відео",
+      "description": "Рекламний ролик 9:16 для інтернет-магазину",
+      "slides": [
+        { "type": "video", "src": "/media/brush.mp4", "poster": "/media/brush_17.jpg", "alt": "Рекламний ролик електрощітки" },
+        { "type": "image", "src": "/media/brush_1.jpg", "alt": "Кадр: засоби для прибирання" },
+        { "type": "image", "src": "/media/brush_6.jpg", "alt": "Кадр: телескопічна ручка" },
+        { "type": "image", "src": "/media/brush_12.jpg", "alt": "Кадр: чиста ванна кімната" }
+      ],
+      "links": []
+    },
+    {
+      "title": "Jay&Joy Kids", "year": "2025", "category": "Упаковка",
+      "description": "Зимова кампанія для фруктових цукерок",
+      "slides": [{ "type": "image", "src": "/media/jayjoy.jpg", "alt": "Упаковки Jay&Joy" }],
+      "links": []
+    },
+    {
+      "title": "Trendy Nails · Dream base", "year": "2025", "category": "Відео",
+      "description": "Некомерційне новорічне відео",
+      "slides": [{ "type": "image", "src": "/media/dream.jpg", "alt": "Пряничний чоловічок з флаконом Dream base" }],
+      "links": [{ "label": "Instagram", "url": "https://instagram.com/contents_room.ai" }]
+    },
+    {
+      "title": "Новорічна кампанія", "year": "2025", "category": "Відео",
+      "description": "Сезонний ролик до свят",
+      "slides": [{ "type": "image", "src": "/media/deer.jpg", "alt": "Іграшкові олені" }],
+      "links": []
+    },
+    {
+      "title": "Beauty-портрет", "year": "2025", "category": "Предметка",
+      "description": "AI-портрет для б’юті-бренду",
+      "slides": [{ "type": "image", "src": "/media/face.jpg", "alt": "Крупний план обличчя" }],
+      "links": []
+    }
+  ],
+  "packages": [
+    {
+      "name": "Старт", "tag": "для маркетплейсів", "featured": false,
+      "lead": "Предметні AI-фото, щоб продукт виглядав дорого на сайті й у картці товару.",
+      "items": ["5 візуалів продукту в різних сценах", "Білий фон + лайфстайл", "Формати 1:1, 4:5, 3:4", "2 кола правок"],
+      "price": "від [ціна] грн", "time": "3–5 днів"
+    },
+    {
+      "name": "Бренд", "tag": "найчастіше обирають", "featured": true,
+      "lead": "Комплект контенту на місяць для Instagram і реклами.",
+      "items": ["10 візуалів продукту", "2 рекламні Reels 9:16 (15–30 с)", "Тексти на кадрах і музика", "Єдиний стиль під бренд"],
+      "price": "від [ціна] грн", "time": "7–10 днів"
+    },
+    {
+      "name": "Кампанія", "tag": "запуск або свято", "featured": false,
+      "lead": "Серія під запуск продукту, Новий рік, Black Friday чи 14 лютого.",
+      "items": ["Концепція кампанії й мудборд", "15+ візуалів і 3–4 ролики", "Візуал упаковки або мокапи", "Адаптації під банери й сторіс"],
+      "price": "від [ціна] грн", "time": "2–3 тижні"
+    }
+  ]
+}
