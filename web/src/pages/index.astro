@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Carousel from '../components/Carousel.astro';
+import OrderForm from '../components/OrderForm.astro';
 import { getContent } from '../lib/content';
 const { settings: s, projects, categories, packages } = await getContent();
 const year = new Date().getFullYear();
@@ -21,6 +22,7 @@ const year = new Date().getFullYear();
         <p class="lead">{s.heroText}</p>
         <div class="row">
           <a class="pill primary" href="#works">Дивитись проєкти →</a>
+          <a class="pill ghost" href="#services">Замовити</a>
           <a class="pill ghost" href={s.contactUrl}>@contents_room.ai</a>
         </div>
       </div>
@@ -65,6 +67,7 @@ const year = new Date().getFullYear();
             <p>{k.lead}</p>
             <ul>{k.items.map((i) => <li>{i}</li>)}</ul>
             <div class="pack-foot"><strong>{k.price}</strong><span>{k.time}</span></div>
+            <a class="pill order-btn" href="#contact" data-order={k.name}>Замовити «{k.name}»</a>
           </article>
         ))}
       </div>
@@ -86,9 +89,11 @@ const year = new Date().getFullYear();
 
     <section id="contact" class="section ruled contact">
       <p class="kicker">{s.contactKicker}</p>
-      <a class="display big" href={s.contactUrl}>{s.contactTitle}<span class="dot">→</span></a>
+      <a class="display big" href="#contact" data-order="">{s.contactTitle}<span class="dot">→</span></a>
       <div class="row links">{s.links.map((l) => <a href={l.url}>{l.label}</a>)}</div>
     </section>
+
+    <OrderForm packages={packages.map((k) => k.name)} fallbackUrl={s.contactUrl} />
 
     <footer class="foot"><span>© {year} {s.brand}</span><a href="#top">Нагору ↑</a></footer>
   </div>
@@ -133,6 +138,9 @@ const year = new Date().getFullYear();
   .pack p, .pack ul { margin: 0; font-size: 15px; line-height: 1.55; color: var(--soft); }
   .pack ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
   .pack-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .order-btn { justify-content: center; border: 1px solid var(--chip); min-height: 48px; }
+  .order-btn:hover { border-color: var(--accent); }
+  .pack.featured .order-btn { background: var(--accent); color: var(--bg); border-color: var(--accent); }
   .pack-foot strong { font-size: 20px; } .pack-foot span { font-size: 14px; color: var(--muted); }
   .process { list-style: none; margin: 0; padding: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
   .process li { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }

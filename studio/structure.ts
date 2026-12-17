@@ -4,6 +4,11 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Вміст сайту')
     .items([
+      S.listItem()
+        .title('Заявки')
+        .id('orders')
+        .child(S.documentTypeList('order').title('Заявки').defaultOrdering([{ field: 'createdAt', direction: 'desc' }])),
+      S.divider(),
       S.documentTypeListItem('project').title('Проєкти'),
       S.documentTypeListItem('servicePackage').title('Послуги'),
       S.divider(),

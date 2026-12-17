@@ -1,0 +1,83 @@
+---
+interface Props { packages: string[]; fallbackUrl: string }
+const { packages, fallbackUrl } = Astro.props;
+---
+<dialog class="order" data-order-dialog aria-labelledby="order-title">
+  <form class="order-form" data-order-form novalidate>
+    <div class="order-head">
+      <h2 id="order-title" class="display">Замовити</h2>
+      <button type="button" class="close" data-order-close aria-label="Закрити">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <label>Пакет
+      <select name="package" data-order-package>
+        {packages.map((p) => <option value={p}>{p}</option>)}
+        <option value="Інше / ще не знаю">Інше / ще не знаю</option>
+      </select>
+    </label>
+    <label>Ваше ім’я <input name="name" required maxlength="100" autocomplete="name" /></label>
+    <label>Як з вами зв’язатися <input name="contact" required maxlength="200" placeholder="Телефон, Telegram або Instagram" /></label>
+    <label>Про продукт і задачу <textarea name="message" rows="4" maxlength="2000" placeholder="Що за продукт, для чого потрібен контент, терміни"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <p class="status" data-order-status role="status"></p>
+    <button class="pill primary submit" type="submit" data-order-submit>Надіслати заявку</button>
+    <p class="alt">Або напишіть напряму: <a href={fallbackUrl} target="_blank" rel="noopener">Instagram</a></p>
+  </form>
+</dialog>
+
+<style>
+  .order { width: min(520px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: #1c1b18; color: var(--fg); }
+  .order::backdrop { background: rgba(0,0,0,.7); }
+  .order-form { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .order-head { display: flex; justify-content: space-between; align-items: center; }
+  .order-head h2 { font-size: 26px; font-weight: 600; }
+  .close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
+  input, select, textarea { font: 400 16px Manrope, sans-serif; color: var(--fg); background: var(--bg); border: 1px solid var(--chip); border-radius: 10px; padding: 12px 14px; min-height: 46px; }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .status { margin: 0; min-height: 1.4em; font-size: 15px; color: var(--soft); }
+  .status.err { color: #ff8a65; } .status.ok { color: #9be38b; }
+  .submit { border: 0; cursor: pointer; justify-content: center; font: 700 16px Manrope, sans-serif; }
+  .submit[disabled] { opacity: .6; cursor: wait; }
+  .alt { margin: 0; font-size: 14px; color: var(--muted); }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-order-dialog]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-order-form]')!;
+  const status = form.querySelector<HTMLElement>('[data-order-status]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-order-submit]')!;
+  const select = form.querySelector<HTMLSelectElement>('[data-order-package]')!;
+  let openedAt = 0;
+
+  document.querySelectorAll<HTMLElement>('[data-order]').forEach((btn) => btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const pkg = btn.dataset.order || '';
+    if ([...select.options].some((o) => o.value === pkg)) select.value = pkg;
+    status.textContent = ''; status.className = 'status';
+    openedAt = Date.now();
+    dialog.showModal();
+  }));
+  dialog.querySelector('[data-order-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (!data.name?.trim() || !data.contact?.trim()) {
+      status.textContent = 'Вкажіть ім’я та контакт, щоб Юля могла відповісти.'; status.className = 'status err'; return;
+    }
+    submit.disabled = true; status.textContent = 'Надсилаю…'; status.className = 'status';
+    try {
+      const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, elapsed: Date.now() - openedAt }) });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = 'Дякую! Заявку отримано, Юля напише вам найближчим часом.'; status.className = 'status ok';
+    } catch {
+      status.textContent = 'Не вдалося надіслати. Напишіть, будь ласка, в Instagram за посиланням нижче.'; status.className = 'status err';
+    } finally { submit.disabled = false; }
+  });
+</script>

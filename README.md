@@ -50,3 +50,13 @@
 cd web && npm install && npm run dev     # сайт на http://localhost:4321
 cd studio && npm install && SANITY_STUDIO_PROJECT_ID=id npm run dev  # адмінка на http://localhost:3333/admin
 ```
+
+## Заявки з сайту
+
+Кнопки «Замовити» відкривають форму. Заявка зберігається в адмінці (розділ **Заявки**) і приходить у Telegram.
+
+1. **Telegram-бот:** напишіть [@BotFather](https://t.me/BotFather) → `/newbot` → назва → отримаєте токен. Відкрийте свого бота й натисніть **Start**.
+2. **Ваш Telegram ID:** напишіть [@userinfobot](https://t.me/userinfobot), він відповість числом (Id).
+3. **Токен Sanity:** sanity.io/manage → проєкт → **API → Tokens → Add API token**, назва `site-orders`, права **Editor** → скопіюйте.
+4. Cloudflare Pages → **Settings → Variables and Secrets** → додайте як **Secret**: `TELEGRAM_BOT_TOKEN` і `SANITY_WRITE_TOKEN` → **Retry deployment**.
+5. Адмінка → **Головна, про мене, контакти → Контакти → Telegram ID для заявок** → вставте ID (кілька — через кому) → **Publish**.
