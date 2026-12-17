@@ -67,21 +67,53 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true, translated: Object.keys(set).length - 1 });
 }
 
+// Кожен текст перекладається окремим запитом, щоб у поле потрапляв лише чистий переклад.
+// Відповідь перевіряється; якщо вона підозріла — запасний варіант: спеціалізована модель перекладу m2m100.
 async function translate(env, source) {
-  const messages = [
-    {
-      role: 'system',
-      content:
-        'You translate website copy for a Ukrainian AI content creator (product visuals, packaging, ad Reels) from Ukrainian to natural, concise marketing English. ' +
-        'Return ONLY a JSON object with exactly the same keys as the input. Arrays stay arrays of the same length. ' +
-        'Keep brand names (Millennium, Jay&Joy, Trendy Nails, Reels, Instagram) and placeholders in square brackets as they are; translate the words inside brackets, e.g. [ціна] -> [price]. Convert "грн" to "UAH".',
-    },
-    { role: 'user', content: JSON.stringify(source) },
-  ];
-  const out = await env.AI.run(MODEL, { messages, max_tokens: 2048, temperature: 0.2, response_format: { type: 'json_object' } });
-  const text = typeof out?.response === 'string' ? out.response : JSON.stringify(out?.response ?? {});
-  const match = text.match(/\{[\s\S]*\}/);
-  return match ? JSON.parse(match[0]) : {};
+  const out = {};
+  await Promise.all(Object.entries(source).map(async ([key, value]) => {
+    out[key] = Array.isArray(value)
+      ? await Promise.all(value.map((v) => translateText(env, String(v))))
+      : await translateText(env, String(value));
+  }));
+  return out;
+}
+
+const SYSTEM =
+  'You are a professional translator. Translate the user message from Ukrainian into natural, concise marketing English for the website of an AI content creator (product visuals, packaging, ad Reels). ' +
+  'Reply with the English translation ONLY: no quotes, no explanations, no notes, no alternatives. ' +
+  'Keep brand and product names (Millennium, Jay&Joy, Trendy Nails, Coffee To Go, Reels, Instagram) unchanged. ' +
+  'Translate words inside square brackets but keep the brackets, e.g. [ціна] -> [price]. Write "грн" as "UAH". "Предметка" means product photography.';
+
+async function translateText(env, text) {
+  if (!text.trim()) return text;
+  try {
+    const r = await env.AI.run(MODEL, {
+      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: text }],
+      max_tokens: Math.min(1024, 64 + text.length * 2),
+      temperature: 0,
+    });
+    const clean = cleanup(typeof r?.response === 'string' ? r.response : '');
+    if (looksValid(text, clean)) return clean;
+  } catch {}
+  const m = await env.AI.run('@cf/meta/m2m100-1.2b', { text, source_lang: 'uk', target_lang: 'en' });
+  return cleanup(m?.translated_text || text);
+}
+
+function cleanup(s) {
+  let r = String(s).trim();
+  r = r.replace(/^(english|translation|переклад)\s*:\s*/i, '');
+  if (/^["“«].*["”»]$/s.test(r)) r = r.slice(1, -1).trim();
+  return r;
+}
+
+// Переклад не має містити кирилиці, стрілок/міркувань і не має бути набагато довшим за оригінал
+function looksValid(src, out) {
+  if (!out) return false;
+  if (/[а-яіїєґ]/i.test(out)) return false;
+  if (/→|->|\btranslation is\b|\bso the\b/i.test(out) && !/→|->/.test(src)) return false;
+  if (out.length > src.length * 3 + 40) return false;
+  return true;
 }
 
 function sanityApi(env) {
