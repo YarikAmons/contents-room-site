@@ -41,8 +41,11 @@ export async function getContent(): Promise<Content> {
     return sample as Content;
   }
   const fromCms = Object.fromEntries(Object.entries(data.settings || {}).filter(([, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
-  if (!fromCms.showreel?.src) delete fromCms.showreel;
-  const settings = { ...sample.settings, ...fromCms };
+  const settings: any = { ...sample.settings, ...fromCms };
+  // Якщо сторінку налаштовано в адмінці, шоурил береться тільки звідти (порожньо або вимкнено = без відео)
+  if (data.settings) {
+    settings.showreel = data.settings.showShowreel !== false && data.settings.showreel?.src ? data.settings.showreel : null;
+  }
   const projects: Project[] = (data.projects || []).map((p: any) => ({
     ...p,
     slides: (p.slides || []).map((s: any) => ({

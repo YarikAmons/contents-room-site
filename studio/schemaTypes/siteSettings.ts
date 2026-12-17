@@ -15,8 +15,11 @@ export const siteSettings = defineType({
     defineField({ name: 'kicker', title: 'Рядок над заголовком', type: 'string', group: 'hero', initialValue: "Юлія · AI-контент для брендів" }),
     defineField({ name: 'heroTitle', title: 'Заголовок', type: 'string', group: 'hero', initialValue: "Візуали й відео, які продають продукт" }),
     defineField({ name: 'heroText', title: 'Текст під заголовком', type: 'text', rows: 3, group: 'hero', initialValue: "Створюю предметні фото, рекламні Reels і сезонні кампанії за допомогою AI. Без студії, моделей і реквізиту, за дні замість тижнів." }),
+    defineField({ name: 'showShowreel', title: 'Показувати відео справа на головному екрані', type: 'boolean', group: 'hero', initialValue: true }),
     defineField({
       name: 'showreel', title: 'Шоурил (вертикальне відео або фото)', type: 'object', group: 'hero',
+      description: 'Щоб замінити — завантажте інше відео. Щоб прибрати — вимкніть перемикач вище.',
+      hidden: ({ document }) => document?.showShowreel === false,
       fields: [
         defineField({ name: 'video', title: 'Відео', type: 'file', options: { accept: 'video/mp4,video/quicktime' } }),
         defineField({ name: 'image', title: 'Або фото', type: 'image' }),
