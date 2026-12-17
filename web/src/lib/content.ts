@@ -33,8 +33,16 @@ export async function getContent(): Promise<Content> {
   if (!projectId) return sample as Content; // без Sanity сайт показує приклад із sample.json
   const client = createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false });
   const builder = createImageUrlBuilder({ projectId, dataset });
-  const data = await client.fetch(query);
-  const settings = { ...sample.settings, ...(data.settings || {}) };
+  let data: any;
+  try {
+    data = await client.fetch(query);
+  } catch (e) {
+    console.warn('Не вдалося отримати дані з Sanity, показую приклад:', (e as Error).message);
+    return sample as Content;
+  }
+  const fromCms = Object.fromEntries(Object.entries(data.settings || {}).filter(([, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
+  if (!fromCms.showreel?.src) delete fromCms.showreel;
+  const settings = { ...sample.settings, ...fromCms };
   const projects: Project[] = (data.projects || []).map((p: any) => ({
     ...p,
     slides: (p.slides || []).map((s: any) => ({
@@ -44,6 +52,8 @@ export async function getContent(): Promise<Content> {
       alt: s.alt || p.title,
     })),
   }));
-  const categories = [...new Set(projects.map((p) => p.category).filter(Boolean))];
-  return { ...sample, settings, projects, categories, packages: data.packages?.length ? data.packages : sample.packages } as Content;
+  // Поки в адмінці порожньо, показуємо приклади, щоб сайт не був пустим
+  const shown = projects.length ? projects : (sample.projects as Project[]);
+  const categories = [...new Set(shown.map((p) => p.category).filter(Boolean))];
+  return { ...sample, settings, projects: shown, categories, packages: data.packages?.length ? data.packages : sample.packages } as Content;
 }

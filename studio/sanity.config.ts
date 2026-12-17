@@ -10,6 +10,7 @@ const dataset = process.env.SANITY_STUDIO_DATASET || 'production';
 export default defineConfig({
   name: 'contents-room',
   title: 'contents room · адмінка',
+  basePath: '/admin',
   projectId,
   dataset,
   plugins: [structureTool({ structure }), visionTool()],

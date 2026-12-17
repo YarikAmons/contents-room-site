@@ -5,7 +5,7 @@ export default defineCliConfig({
     projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id',
     dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   },
-  // Адреса адмінки після `npm run deploy`: https://contents-room.sanity.studio
-  studioHost: 'contents-room',
-  deployment: { autoUpdates: true },
+  // Адмінка збирається разом із сайтом і доступна за адресою /admin
+  project: { basePath: '/admin' },
+  deployment: { autoUpdates: false },
 });
