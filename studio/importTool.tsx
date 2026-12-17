@@ -57,8 +57,8 @@ function ImportExamples() {
           }
         }
         await client.createIfNotExists({
-          _id: `example-${i + 1}`, _type: 'project', title: p.title, year: p.year, category: p.category,
-          description: p.description, slides, show: true, orderRank: (i + 1) * 10,
+          _id: `example-${i + 1}`, _type: 'project', title: p.title, title_en: p.title_en, year: p.year, category: p.category,
+          description: p.description, description_en: p.description_en, slides, show: true, orderRank: (i + 1) * 10,
           links: (p.links || []).map((l: any, j: number) => ({ _key: `l${j}`, _type: 'link', ...l })),
         });
         say(`✓ ${p.title}`);

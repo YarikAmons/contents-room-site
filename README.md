@@ -60,3 +60,11 @@ cd studio && npm install && SANITY_STUDIO_PROJECT_ID=id npm run dev  # адмі�
 3. **Токен Sanity:** sanity.io/manage → проєкт → **API → Tokens → Add API token**, назва `site-orders`, права **Editor** → скопіюйте.
 4. Cloudflare Pages → **Settings → Variables and Secrets** → додайте як **Secret**: `TELEGRAM_BOT_TOKEN` і `SANITY_WRITE_TOKEN` → **Retry deployment**.
 5. Адмінка → **Головна, про мене, контакти → Контакти → Telegram ID для заявок** → вставте ID (кілька — через кому) → **Publish**.
+
+## Англійська версія і автопереклад
+
+Сайт має дві мови: `/` (українська) і `/en/` (англійська), перемикач УКР / ENG у шапці.
+В адмінці редагуйте лише українські тексти: при натисканні **Publish** змінені тексти автоматично перекладаються англійською (безкоштовно, Cloudflare Workers AI, ліміт ~40 перекладів на день).
+Англійські поля видно в блоці / вкладці **English 🇬🇧** — їх можна поправити вручну; ручна правка зберігається, доки не зміниться український текст. Кнопка «⋯ → Перекласти англійською заново» перекладає все наново.
+
+Налаштування (один раз): Cloudflare Pages → **Settings → Bindings → Add → Workers AI**, Variable name `AI` → Save → **Retry deployment**. Також потрібен `SANITY_WRITE_TOKEN` (див. «Заявки з сайту»).

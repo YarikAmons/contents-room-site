@@ -4,6 +4,7 @@ import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemaTypes';
 import { structure } from './structure';
 import { importTool } from './importTool';
+import { RetranslateAction, TRANSLATABLE, withAutoTranslate } from './translateActions';
 
 const packageTemplates = [
   {
@@ -89,7 +90,13 @@ export default defineConfig({
     ],
   },
   document: {
-    actions: (prev, { schemaType }) =>
-      schemaType === 'siteSettings' ? prev.filter((a) => !['duplicate', 'delete', 'unpublish'].includes(a.action ?? '')) : prev,
+    actions: (prev, { schemaType }) => {
+      let actions = schemaType === 'siteSettings' ? prev.filter((a) => !['duplicate', 'delete', 'unpublish'].includes(a.action ?? '')) : prev;
+      if (TRANSLATABLE.includes(schemaType)) {
+        actions = actions.map((a) => (a.action === 'publish' ? withAutoTranslate(a) : a));
+        actions = [...actions, RetranslateAction];
+      }
+      return actions;
+    },
   },
 });

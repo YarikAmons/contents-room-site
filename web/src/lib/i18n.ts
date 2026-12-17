@@ -1,0 +1,39 @@
+export type Lang = 'uk' | 'en';
+export const LANGS: Lang[] = ['uk', 'en'];
+export const homePath = (lang: Lang) => (lang === 'en' ? '/en/' : '/');
+
+// Категорії зберігаються українською, назви для англійської версії — тут
+const categories: Record<string, string> = { 'Упаковка': 'Packaging', 'Предметка': 'Product shots', 'Відео': 'Video' };
+export const categoryLabel = (c: string, lang: Lang) => (lang === 'en' ? categories[c] || c : c);
+
+export const ui = {
+  uk: {
+    menu: 'Основне меню', works: 'Проєкти', services: 'Послуги', about: 'Про мене', contact: 'Контакти',
+    seeWorks: 'Дивитись проєкти →', order: 'Замовити', showreel: 'Шоурил', filter: 'Фільтр за типом', all: 'Усі',
+    orderPkg: (n: string) => `Замовити «${n}»`, top: 'Нагору ↑', photo: 'Фото',
+    carousel: 'карусель', slide: 'слайд', of: 'з', prev: 'Попередній слайд', next: 'Наступний слайд', watch: 'Дивитись відео ↗',
+    f: {
+      title: 'Замовити', close: 'Закрити', pkg: 'Пакет', other: 'Інше / ще не знаю', name: 'Ваше ім’я',
+      contact: 'Як з вами зв’язатися', contactPh: 'Телефон, Telegram або Instagram', msg: 'Про продукт і задачу',
+      msgPh: 'Що за продукт, для чого потрібен контент, терміни', send: 'Надіслати заявку', alt: 'Або напишіть напряму:',
+      need: 'Вкажіть ім’я та контакт, щоб Юля могла відповісти.', sending: 'Надсилаю…',
+      ok: 'Дякую! Заявку отримано, Юля напише вам найближчим часом.', err: 'Не вдалося надіслати. Напишіть, будь ласка, в Instagram за посиланням нижче.',
+    },
+    nf: { title: 'Сторінку не знайдено', text: 'Такої сторінки немає.', home: 'На головну' },
+  },
+  en: {
+    menu: 'Main menu', works: 'Projects', services: 'Services', about: 'About', contact: 'Contact',
+    seeWorks: 'See projects →', order: 'Order', showreel: 'Showreel', filter: 'Filter by type', all: 'All',
+    orderPkg: (n: string) => `Order “${n}”`, top: 'Back to top ↑', photo: 'Photo',
+    carousel: 'carousel', slide: 'slide', of: 'of', prev: 'Previous slide', next: 'Next slide', watch: 'Watch video ↗',
+    f: {
+      title: 'Order', close: 'Close', pkg: 'Package', other: 'Other / not sure yet', name: 'Your name',
+      contact: 'How to reach you', contactPh: 'Phone, Telegram or Instagram', msg: 'About your product and task',
+      msgPh: 'What the product is, what the content is for, deadlines', send: 'Send request', alt: 'Or message me directly:',
+      need: 'Please add your name and contact so Yulia can reply.', sending: 'Sending…',
+      ok: 'Thank you! Your request is in, Yulia will get back to you soon.', err: 'Couldn’t send it. Please message me on Instagram using the link below.',
+    },
+    nf: { title: 'Page not found', text: 'This page doesn’t exist.', home: 'Back home' },
+  },
+} as const;
+export type UI = (typeof ui)['uk'];

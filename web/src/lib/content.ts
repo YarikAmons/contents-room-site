@@ -1,6 +1,7 @@
 import { createClient } from '@sanity/client';
 import { createImageUrlBuilder } from '@sanity/image-url';
 import sample from '../data/sample.json';
+import type { Lang } from './i18n';
 
 export type Slide = { type: 'image' | 'video' | 'embed'; src: string; poster?: string; alt: string };
 export type Project = {
@@ -18,18 +19,39 @@ const query = `{
       "src": coalesce(video.asset->url, image.asset->url), "poster": poster.asset->url }
   },
   "projects": *[_type == "project" && !(_id in path("drafts.**")) && show != false] | order(orderRank asc, year desc){
-    title, year, category, description,
+    title, title_en, year, category, description, description_en,
     "slides": slides[]{
       "type": select(_type == "videoFile" => "video", _type == "videoLink" => "embed", "image"),
       "src": select(_type == "videoFile" => file.asset->url, _type == "videoLink" => url, null),
-      "poster": poster.asset->url, image, alt
+      "poster": poster.asset->url, image, alt, alt_en
     },
     "links": coalesce(links, [])
   },
-  "packages": *[_type == "servicePackage"] | order(orderRank asc){ name, tag, featured, lead, items, price, time }
+  "packages": *[_type == "servicePackage"] | order(orderRank asc){ ... }
 }`;
 
-export async function getContent(): Promise<Content> {
+// Для англійської версії підставляє поля з суфіксом _en (якщо заповнені), інакше лишає українські
+function localize<T>(value: T, lang: Lang): T {
+  if (Array.isArray(value)) return value.map((v) => localize(v, lang)) as T;
+  if (!value || typeof value !== 'object') return value;
+  const out: any = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (k.endsWith('_en')) continue;
+    const en = (value as any)[`${k}_en`];
+    const hasEn = en !== undefined && en !== null && en !== '' && !(Array.isArray(en) && !en.length);
+    out[k] = localize(lang === 'en' && hasEn ? en : v, lang);
+  }
+  return out;
+}
+
+export async function getContent(lang: Lang = 'uk'): Promise<Content> {
+  return localize(await load(), lang);
+}
+
+let cache: Promise<Content> | undefined;
+const load = () => (cache ??= fetchContent());
+
+async function fetchContent(): Promise<Content> {
   if (!projectId) return sample as Content; // без Sanity сайт показує приклад із sample.json
   const client = createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false });
   const builder = createImageUrlBuilder({ projectId, dataset });
@@ -53,6 +75,7 @@ export async function getContent(): Promise<Content> {
       src: s.type === 'image' ? builder.image(s.image).width(1080).height(1350).fit('crop').auto('format').url() : s.src,
       poster: s.poster ? `${s.poster}?w=1080&h=1350&fit=crop&auto=format` : undefined,
       alt: s.alt || p.title,
+      alt_en: s.alt_en || p.title_en,
     })),
   }));
   // Поки в адмінці порожньо, показуємо приклади, щоб сайт не був пустим

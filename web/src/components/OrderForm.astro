@@ -1,28 +1,31 @@
 ---
-interface Props { packages: string[]; fallbackUrl: string }
-const { packages, fallbackUrl } = Astro.props;
+import { ui, type Lang } from '../lib/i18n';
+interface Props { packages: string[]; fallbackUrl: string; lang?: Lang }
+const { packages, fallbackUrl, lang = 'uk' } = Astro.props;
+const f = ui[lang].f;
+const msgs = { need: f.need, sending: f.sending, ok: f.ok, err: f.err };
 ---
-<dialog class="order" data-order-dialog aria-labelledby="order-title">
+<dialog class="order" data-order-dialog aria-labelledby="order-title" data-lang={lang} data-msgs={JSON.stringify(msgs)}>
   <form class="order-form" data-order-form novalidate>
     <div class="order-head">
-      <h2 id="order-title" class="display">Замовити</h2>
-      <button type="button" class="close" data-order-close aria-label="Закрити">
+      <h2 id="order-title" class="display">{f.title}</h2>
+      <button type="button" class="close" data-order-close aria-label={f.close}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <label>Пакет
+    <label>{f.pkg}
       <select name="package" data-order-package>
         {packages.map((p) => <option value={p}>{p}</option>)}
-        <option value="Інше / ще не знаю">Інше / ще не знаю</option>
+        <option value={f.other}>{f.other}</option>
       </select>
     </label>
-    <label>Ваше ім’я <input name="name" required maxlength="100" autocomplete="name" /></label>
-    <label>Як з вами зв’язатися <input name="contact" required maxlength="200" placeholder="Телефон, Telegram або Instagram" /></label>
-    <label>Про продукт і задачу <textarea name="message" rows="4" maxlength="2000" placeholder="Що за продукт, для чого потрібен контент, терміни"></textarea></label>
+    <label>{f.name} <input name="name" required maxlength="100" autocomplete="name" /></label>
+    <label>{f.contact} <input name="contact" required maxlength="200" placeholder={f.contactPh} /></label>
+    <label>{f.msg} <textarea name="message" rows="4" maxlength="2000" placeholder={f.msgPh}></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <p class="status" data-order-status role="status"></p>
-    <button class="pill primary submit" type="submit" data-order-submit>Надіслати заявку</button>
-    <p class="alt">Або напишіть напряму: <a href={fallbackUrl} target="_blank" rel="noopener">Instagram</a></p>
+    <button class="pill primary submit" type="submit" data-order-submit>{f.send}</button>
+    <p class="alt">{f.alt} <a href={fallbackUrl} target="_blank" rel="noopener">Instagram</a></p>
   </form>
 </dialog>
 
@@ -51,6 +54,7 @@ const { packages, fallbackUrl } = Astro.props;
   const status = form.querySelector<HTMLElement>('[data-order-status]')!;
   const submit = form.querySelector<HTMLButtonElement>('[data-order-submit]')!;
   const select = form.querySelector<HTMLSelectElement>('[data-order-package]')!;
+  const M = JSON.parse(dialog.dataset.msgs || '{}');
   let openedAt = 0;
 
   document.querySelectorAll<HTMLElement>('[data-order]').forEach((btn) => btn.addEventListener('click', (e) => {
@@ -68,16 +72,16 @@ const { packages, fallbackUrl } = Astro.props;
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     if (!data.name?.trim() || !data.contact?.trim()) {
-      status.textContent = 'Вкажіть ім’я та контакт, щоб Юля могла відповісти.'; status.className = 'status err'; return;
+      status.textContent = M.need; status.className = 'status err'; return;
     }
-    submit.disabled = true; status.textContent = 'Надсилаю…'; status.className = 'status';
+    submit.disabled = true; status.textContent = M.sending; status.className = 'status';
     try {
-      const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, elapsed: Date.now() - openedAt }) });
+      const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, lang: dialog.dataset.lang, elapsed: Date.now() - openedAt }) });
       if (!res.ok) throw new Error();
       form.reset();
-      status.textContent = 'Дякую! Заявку отримано, Юля напише вам найближчим часом.'; status.className = 'status ok';
+      status.textContent = M.ok; status.className = 'status ok';
     } catch {
-      status.textContent = 'Не вдалося надіслати. Напишіть, будь ласка, в Instagram за посиланням нижче.'; status.className = 'status err';
+      status.textContent = M.err; status.className = 'status err';
     } finally { submit.disabled = false; }
   });
 </script>

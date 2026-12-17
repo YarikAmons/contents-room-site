@@ -20,6 +20,7 @@ export async function onRequestPost({ request, env }) {
     contact: clip(body.contact, 200),
     package: clip(body.package, 100),
     message: clip(body.message, 2000),
+    lang: body.lang === 'en' ? 'en' : 'uk',
   };
   if (!order.name || !order.contact) return json({ ok: false, error: 'missing' }, 400);
 
@@ -41,6 +42,7 @@ export async function onRequestPost({ request, env }) {
       const text = [
         '🆕 Нова заявка з сайту',
         `Пакет: ${order.package || '—'}`,
+        `Мова сайту: ${order.lang === 'en' ? 'ENG' : 'УКР'}`,
         `Ім’я: ${order.name}`,
         `Контакт: ${order.contact}`,
         order.message ? `\n${order.message}` : '',

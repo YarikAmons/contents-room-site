@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { ui } from '../lib/i18n';
 ---
-<Base title="Сторінку не знайдено" description="Такої сторінки немає">
+<Base title={`${ui.uk.nf.title} / ${ui.en.nf.title}`} description={ui.uk.nf.text}>
   <main class="wrap" style="min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 24px">
     <h1 class="display" style="font-size: clamp(40px, 8vw, 96px)">404</h1>
-    <p style="margin: 0; color: var(--soft); font-size: 18px">Такої сторінки немає.</p>
-    <a class="pill primary" href="/" style="align-self: flex-start">На головну</a>
+    <p style="margin: 0; color: var(--soft); font-size: 18px">{ui.uk.nf.text} <span lang="en">/ {ui.en.nf.text}</span></p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a class="pill primary" href="/">{ui.uk.nf.home}</a>
+      <a class="pill ghost" href="/en/" lang="en">{ui.en.nf.home}</a>
+    </div>
   </main>
 </Base>

@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { en, translatedFrom } from './english';
 
 export const siteSettings = defineType({
   name: 'siteSettings',
@@ -9,6 +10,7 @@ export const siteSettings = defineType({
     { name: 'about', title: 'Про мене' },
     { name: 'services', title: 'Послуги' },
     { name: 'contact', title: 'Контакти' },
+    { name: 'en', title: 'English 🇬🇧' },
   ],
   fields: [
     defineField({ name: 'brand', title: 'Назва бренду', type: 'string', group: 'hero', initialValue: "contents room" }),
@@ -38,6 +40,8 @@ export const siteSettings = defineType({
       of: [defineArrayMember({ type: 'object', name: 'step', fields: [
         defineField({ name: 'title', title: 'Етап', type: 'string' }),
         defineField({ name: 'text', title: 'Опис', type: 'string' }),
+        en('title', 'Етап', 'string'),
+        en('text', 'Опис', 'string'),
       ] })],
     }),
     defineField({
@@ -55,6 +59,16 @@ export const siteSettings = defineType({
         defineField({ name: 'url', title: 'Посилання', type: 'url', validation: (r) => r.uri({ scheme: ['https', 'mailto', 'tel'] }) }),
       ] })],
     }),
+    en('kicker', 'Рядок над заголовком', 'string', { group: 'en' }),
+    en('heroTitle', 'Заголовок', 'string', { group: 'en' }),
+    en('heroText', 'Текст під заголовком', 'text', { group: 'en' }),
+    en('aboutTitle', 'Про мене: заголовок', 'string', { group: 'en' }),
+    en('aboutText', 'Про мене: текст', 'text', { group: 'en' }),
+    en('skills', 'Навички', 'stringList', { group: 'en' }),
+    en('servicesNote', 'Примітка біля послуг', 'text', { group: 'en' }),
+    en('contactKicker', 'Рядок над закликом', 'string', { group: 'en' }),
+    en('contactTitle', 'Заклик', 'string', { group: 'en' }),
+    translatedFrom,
   ],
   preview: { prepare: () => ({ title: 'Головна, про мене, контакти' }) },
 });
