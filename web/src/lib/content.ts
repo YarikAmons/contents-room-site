@@ -64,6 +64,9 @@ async function fetchContent(): Promise<Content> {
   }
   const fromCms = Object.fromEntries(Object.entries(data.settings || {}).filter(([, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
   const settings: any = { ...sample.settings, ...fromCms };
+  // Ціни калькулятора, не заповнені в адмінці, беруться зі sample.json
+  settings.calculator = { ...sample.settings.calculator };
+  for (const [k, v] of Object.entries(data.settings?.calculator || {})) if (typeof v === 'number') settings.calculator[k] = v;
   // Якщо сторінку налаштовано в адмінці, шоурил береться тільки звідти (порожньо або вимкнено = без відео)
   if (data.settings) {
     settings.showreel = data.settings.showShowreel !== false && data.settings.showreel?.src ? data.settings.showreel : null;

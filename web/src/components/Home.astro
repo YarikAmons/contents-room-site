@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Carousel from './Carousel.astro';
+import Calculator from './Calculator.astro';
 import OrderForm from './OrderForm.astro';
 import { getContent } from '../lib/content';
 import { ui, categoryLabel, homePath, privacyPath, type Lang } from '../lib/i18n';
@@ -85,6 +86,7 @@ const year = new Date().getFullYear();
           </article>
         ))}
       </div>
+      <Calculator lang={lang} prices={s.calculator} />
       <ol class="process">
         {s.process.map((st, i) => (
           <li><span class="display num">{String(i + 1).padStart(2, '0')}</span><strong>{st.title}</strong><span>{st.text}</span></li>

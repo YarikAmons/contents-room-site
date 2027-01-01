@@ -20,6 +20,12 @@
       "Сезонні кампанії"
     ],
     "servicesNote": "Ціни вказано в доларах. Вартість відео залежить від складності й тривалості, точну суму назву після короткого брифу.",
+    "calculator": {
+      "photo": 5,
+      "video": 50,
+      "photoDiscount": 3,
+      "videoDiscount": 40
+    },
     "contactKicker": "Є продукт, який треба показати?",
     "contactTitle": "Напишіть мені",
     "contactUrl": "https://instagram.com/contents_room.ai",
