@@ -1,0 +1,125 @@
+---
+import { ui, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; prices: { photo: number; video: number; photoDiscount: number; videoDiscount: number } }
+const { lang, prices } = Astro.props;
+const c = ui[lang].calc;
+const rows = [
+  { key: 'photo', title: c.photo, unit: c.perPhoto, start: 5, max: 100 },
+  { key: 'video', title: c.video, unit: c.perVideo, start: 1, max: 20 },
+] as const;
+const msgs = { one: c.one, many: c.many, save: c.save, addPhoto: c.addPhoto, addVideo: c.addVideo, empty: c.empty };
+---
+<section class="calc" aria-labelledby="calc-title" data-calc data-prices={JSON.stringify(prices)} data-msgs={JSON.stringify(msgs)}>
+  <div class="pick">
+    <h3 id="calc-title" class="display">{c.title}</h3>
+    {rows.map((r) => (
+      <div class="line">
+        <div class="what">
+          <label for={`calc-${r.key}`}>{r.title}</label>
+          <span class="unit"><s data-was={r.key} hidden></s> <b data-unit={r.key}></b> {r.unit}</span>
+        </div>
+        <div class="stepper">
+          <button type="button" data-step="-1" data-for={r.key} aria-label={`${c.less}: ${r.title}`}>−</button>
+          <input id={`calc-${r.key}`} type="number" inputmode="numeric" min="0" max={r.max} step="1" value={r.start} autocomplete="off" data-qty={r.key} />
+          <button type="button" data-step="1" data-for={r.key} aria-label={`${c.more}: ${r.title}`}>+</button>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="sum">
+    <div role="status">
+      <span class="sum-label">{c.total}</span>
+      <p class="total"><strong class="display" data-total></strong> <s data-full hidden></s></p>
+      <p class="hint" data-hint></p>
+    </div>
+    <button type="button" class="pill primary" data-order="" data-calc-order>{c.order}</button>
+    <p class="fine">{c.note}</p>
+  </div>
+</section>
+
+<style>
+  .calc { margin-top: 20px; border: 1px solid var(--line); border-radius: 20px; display: flex; flex-wrap: wrap; overflow: hidden; }
+  .pick { flex: 999 1 420px; min-width: 0; padding: 28px; }
+  h3 { font-weight: 600; font-size: 22px; margin-bottom: 12px; }
+  .line { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+  .line + .line { border-top: 1px solid var(--line); }
+  .what { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  label { font-weight: 700; font-size: 17px; }
+  .unit { font-size: 15px; color: var(--muted); } .unit b { color: var(--fg); }
+  .stepper { display: flex; align-items: center; flex: none; border: 1px solid var(--chip); border-radius: 999px; padding: 3px; }
+  .stepper:focus-within { border-color: var(--accent); }
+  .stepper button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--fg); font: 500 22px/1 Manrope, sans-serif; cursor: pointer; touch-action: manipulation; }
+  .stepper button:hover:not(:disabled) { background: var(--surface2); }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  input { width: 48px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg); text-align: center; font: 700 18px Manrope, sans-serif; appearance: textfield; -moz-appearance: textfield; }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input:focus { outline: none; }
+  .sum { flex: 1 1 300px; padding: 28px; background: var(--surface); display: flex; flex-direction: column; gap: 18px; }
+  .sum-label { font-size: 15px; color: var(--muted); }
+  .total { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .total strong { font-weight: 800; font-size: 44px; line-height: 1.1; }
+  .total s { font-size: 20px; color: var(--muted); }
+  .hint { margin: 8px 0 0; min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--soft); }
+  .pill { border: 0; justify-content: center; font: 700 16px Manrope, sans-serif; cursor: pointer; margin-top: auto; }
+  .pill:disabled { opacity: .45; cursor: default; }
+  .fine { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-calc]')!;
+  const P = JSON.parse(root.dataset.prices!);
+  const M = JSON.parse(root.dataset.msgs!);
+  type Key = 'photo' | 'video';
+  const keys: Key[] = ['photo', 'video'];
+  const el = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const input = (k: Key) => el<HTMLInputElement>(`[data-qty="${k}"]`);
+  const order = el<HTMLButtonElement>('[data-calc-order]');
+  const full = el('[data-full]');
+  const money = (n: number) => `$${Number(n.toFixed(2))}`;
+  const qty = (k: Key) => Math.min(Number(input(k).max), Math.max(0, Math.floor(Number(input(k).value) || 0)));
+  const fill = (text: string, sum: number) => text.replace('{sum}', money(sum));
+
+  function update() {
+    const n = { photo: qty('photo'), video: qty('video') };
+    // Знижка: фото разом із відео або кілька відео
+    const discount = (n.photo > 0 && n.video > 0) || n.video > 1;
+    const price = { photo: discount ? P.photoDiscount : P.photo, video: discount ? P.videoDiscount : P.video };
+    const total = n.photo * price.photo + n.video * price.video;
+    const before = n.photo * P.photo + n.video * P.video;
+
+    for (const k of keys) {
+      const was = el(`[data-was="${k}"]`);
+      was.textContent = money(P[k]);
+      was.hidden = price[k] >= P[k];
+      el(`[data-unit="${k}"]`).textContent = money(price[k]);
+      el<HTMLButtonElement>(`[data-for="${k}"][data-step="-1"]`).disabled = n[k] <= 0;
+      el<HTMLButtonElement>(`[data-for="${k}"][data-step="1"]`).disabled = n[k] >= Number(input(k).max);
+    }
+
+    // Ціна відео орієнтовна, тому «≈»; фото мають точну ціну
+    const sum = `${n.video ? '≈ ' : ''}${money(total)}`;
+    el('[data-total]').textContent = sum;
+    full.textContent = money(before);
+    full.hidden = total >= before;
+    el('[data-hint]').textContent = !n.photo && !n.video ? M.empty
+      : total < before ? fill(M.save, before - total)
+      : !n.video && P.photoDiscount < P.photo ? fill(M.addVideo, P.photoDiscount)
+      : n.video && !n.photo && P.videoDiscount < P.video ? fill(M.addPhoto, P.videoDiscount)
+      : '';
+
+    order.disabled = !n.photo && !n.video;
+    const parts = keys.filter((k) => n[k]).map((k) => `${n[k]} ${(n[k] === 1 ? M.one : M.many)[k]}`);
+    order.dataset.orderCustom = `${parts.join(' + ')}, ${sum}`; // потрапляє у форму й у Telegram
+  }
+
+  root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.for as Key;
+    input(k).value = String(qty(k) + Number(b.dataset.step));
+    update();
+  }));
+  keys.forEach((k) => {
+    input(k).addEventListener('input', update);
+    input(k).addEventListener('change', () => { input(k).value = String(qty(k)); update(); });
+  });
+  update();
+</script>

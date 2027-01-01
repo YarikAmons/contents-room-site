@@ -35,6 +35,16 @@ export const siteSettings = defineType({
     defineField({ name: 'skills', title: 'Навички', type: 'array', of: [{ type: 'string' }], group: 'about', initialValue: ["AI-предметка", "Дизайн упаковки", "Рекламні Reels", "Сезонні кампанії"] }),
     defineField({ name: 'servicesNote', title: 'Примітка біля послуг', type: 'text', rows: 2, group: 'services', initialValue: "Ціна залежить від кількості сцен і складності продукту. Точну вартість назву після короткого брифу." }),
     defineField({
+      name: 'calculator', title: 'Ціни в калькуляторі, $', type: 'object', group: 'services', options: { columns: 2 },
+      description: 'Знижка діє, коли замовляють фото разом із відео або кілька відео. Якщо змінюєте ціну тут, змініть її й у картках розділу «Послуги».',
+      fields: [
+        defineField({ name: 'photo', title: 'Фото', type: 'number', placeholder: '5', validation: (r) => r.min(0) }),
+        defineField({ name: 'video', title: 'Відео до 15 с', type: 'number', placeholder: '50', validation: (r) => r.min(0) }),
+        defineField({ name: 'photoDiscount', title: 'Фото зі знижкою', type: 'number', placeholder: '3', validation: (r) => r.min(0) }),
+        defineField({ name: 'videoDiscount', title: 'Відео зі знижкою', type: 'number', placeholder: '40', validation: (r) => r.min(0) }),
+      ],
+    }),
+    defineField({
       name: 'process', title: 'Етапи роботи', type: 'array', group: 'services',
       initialValue: [{"title": "Бриф", "text": "Ви надсилаєте фото продукту, задачу й приклади, які подобаються.", "_key": "step0", "_type": "step"}, {"title": "Концепція", "text": "Мудборд і перші ескізи сцен за 1–2 дні.", "_key": "step1", "_type": "step"}, {"title": "Виробництво", "text": "Генерація, ретуш, монтаж. Два кола правок включено.", "_key": "step2", "_type": "step"}, {"title": "Готові файли", "text": "Формати під сайт, маркетплейси, Instagram і рекламу.", "_key": "step3", "_type": "step"}],
       of: [defineArrayMember({ type: 'object', name: 'step', fields: [

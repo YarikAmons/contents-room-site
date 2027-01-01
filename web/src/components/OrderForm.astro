@@ -61,7 +61,15 @@ const msgs = { need: f.need, sending: f.sending, ok: f.ok, err: f.err };
 
   document.querySelectorAll<HTMLElement>('[data-order]').forEach((btn) => btn.addEventListener('click', (e) => {
     e.preventDefault();
-    const pkg = btn.dataset.order || '';
+    // Вибір із калькулятора додається у список пакетів окремим пунктом
+    select.querySelector('[data-custom]')?.remove();
+    const custom = btn.dataset.orderCustom;
+    if (custom) {
+      const option = new Option(custom, custom);
+      option.dataset.custom = '';
+      select.prepend(option);
+    }
+    const pkg = custom || btn.dataset.order || '';
     if ([...select.options].some((o) => o.value === pkg)) select.value = pkg;
     status.textContent = ''; status.className = 'status';
     openedAt = Date.now();

@@ -13,6 +13,14 @@ export const ui = {
     seeWorks: 'Дивитись проєкти →', order: 'Замовити', showreel: 'Шоурил', filter: 'Фільтр за типом', all: 'Усі',
     orderPkg: (n: string) => `Замовити «${n}»`, top: 'Нагору ↑', privacy: 'Політика конфіденційності', consent: 'Надсилаючи заявку, ви погоджуєтеся з', consentLink: 'політикою конфіденційності', photo: 'Фото',
     carousel: 'карусель', slide: 'слайд', of: 'з', prev: 'Попередній слайд', next: 'Наступний слайд', watch: 'Дивитись відео ↗',
+    calc: {
+      title: 'Порахуйте вартість', photo: 'Фото', video: 'Відео до 15 с', perPhoto: 'за фото', perVideo: 'за ролик',
+      less: 'Менше', more: 'Більше', total: 'Орієнтовна вартість', order: 'Замовити цей набір',
+      note: 'Ціна відео залежить від складності й тривалості. Точну суму назву після короткого брифу.',
+      save: 'Зі знижкою ви економите {sum}.', addVideo: 'Додайте відео, і кожне фото коштуватиме {sum}.',
+      addPhoto: 'Додайте фото або ще одне відео, і ролик коштуватиме {sum}.', empty: 'Оберіть кількість фото або відео.',
+      one: { photo: 'фото', video: 'відео до 15 с' }, many: { photo: 'фото', video: 'відео до 15 с' },
+    },
     f: {
       title: 'Замовити', close: 'Закрити', pkg: 'Пакет', other: 'Інше / ще не знаю', name: 'Ваше ім’я',
       contact: 'Як з вами зв’язатися', contactPh: 'Телефон, Telegram або Instagram', msg: 'Про продукт і задачу',
@@ -27,6 +35,14 @@ export const ui = {
     seeWorks: 'See projects →', order: 'Order', showreel: 'Showreel', filter: 'Filter by type', all: 'All',
     orderPkg: (n: string) => `Order “${n}”`, top: 'Back to top ↑', privacy: 'Privacy policy', consent: 'By sending a request you agree to the', consentLink: 'privacy policy', photo: 'Photo',
     carousel: 'carousel', slide: 'slide', of: 'of', prev: 'Previous slide', next: 'Next slide', watch: 'Watch video ↗',
+    calc: {
+      title: 'Estimate your order', photo: 'Photos', video: 'Videos up to 15 s', perPhoto: 'per photo', perVideo: 'per video',
+      less: 'Fewer', more: 'More', total: 'Estimated cost', order: 'Order this set',
+      note: 'Video cost depends on complexity and length. I’ll give you an exact quote after a short brief.',
+      save: 'You save {sum} with the discount.', addVideo: 'Add a video and each photo will cost {sum}.',
+      addPhoto: 'Add a photo or another video and each video will cost {sum}.', empty: 'Choose how many photos or videos you need.',
+      one: { photo: 'photo', video: 'video up to 15 s' }, many: { photo: 'photos', video: 'videos up to 15 s' },
+    },
     f: {
       title: 'Order', close: 'Close', pkg: 'Package', other: 'Other / not sure yet', name: 'Your name',
       contact: 'How to reach you', contactPh: 'Phone, Telegram or Instagram', msg: 'About your product and task',
